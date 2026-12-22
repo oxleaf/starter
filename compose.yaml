@@ -1,0 +1,69 @@
+# The site on one Docker host: Postgres, the deploy commands once, then the web, worker and
+# scheduler processes. Variables come from .env; docs/deploy-docker.md has the steps.
+
+x-app: &app
+  build: .
+  env_file: .env
+  environment:
+    APP_ENV: production
+    APP_DEBUG: "false"
+    DB_CONNECTION: postgres
+    DATABASE_URL: postgres://site:site@postgres:5432/site
+    CACHE_STORE: database
+    OXLEAF_ASSETS_LOCAL_ROOT: /app/storage/app/oxleaf-assets
+  volumes:
+    - assets:/app/storage/app/oxleaf-assets
+
+services:
+  postgres:
+    image: postgres:18
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: site
+      POSTGRES_PASSWORD: site
+      POSTGRES_DB: site
+    volumes:
+      - database:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U site"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  deploy:
+    <<: *app
+    command: ["deploy"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  web:
+    <<: *app
+    command: ["web"]
+    restart: unless-stopped
+    ports:
+      # Only this machine reaches the app; a proxy in front terminates TLS.
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      deploy:
+        condition: service_completed_successfully
+
+  worker:
+    <<: *app
+    command: ["worker"]
+    restart: unless-stopped
+    depends_on:
+      deploy:
+        condition: service_completed_successfully
+
+  scheduler:
+    <<: *app
+    command: ["scheduler"]
+    restart: unless-stopped
+    depends_on:
+      deploy:
+        condition: service_completed_successfully
+
+volumes:
+  assets:
+  database:

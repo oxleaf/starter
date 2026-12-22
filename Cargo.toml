@@ -1,0 +1,75 @@
+# The Oxleaf starter kit: a Laravel Rust app with Oxleaf and an Inertia Vue site, made from the
+# Laravel Rust application skeleton.
+
+[package]
+name = "starter"
+description = "The Oxleaf starter kit: a Laravel Rust app with Oxleaf and an Inertia Vue site."
+version = "0.1.0-beta.1"
+edition = "2024"
+rust-version = "1.99"
+license = "MIT"
+publish = false
+
+# Keep `app` as the library name when renaming the package.
+[lib]
+name = "app"
+path = "src/lib.rs"
+bench = false
+
+[[bin]]
+name = "starter"
+path = "src/main.rs"
+bench = false
+
+[features]
+# Oxleaf's test kit and test-mode endpoints; off in a production build.
+testing = ["oxleaf/testing"]
+
+[dependencies]
+# The skeleton's features: its default ones, `inertia` and `minijinja` (the views the root view of
+# the pages is one of), Postgres for production, and a Redis cache or an SQS queue can attach
+# without a change here.
+laravel-rust = { version = "0.5.0", default-features = false, features = ["inertia", "minijinja", "database-postgres", "redis", "sqs"] }
+oxleaf = { version = "=0.1.0-beta.1", features = ["inertia"] }
+serde_json = { version = "1.0.157", features = ["preserve_order"] }
+
+[dev-dependencies]
+oxleaf = { version = "=0.1.0-beta.1", features = ["inertia", "testing"] }
+serde_json = { version = "1.0.157", features = ["preserve_order"] }
+
+# A workspace of its own: Cargo never takes the site into a workspace around it.
+[workspace]
+
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+debug = false
+
+[profile.dev.package.argon2]
+opt-level = 3
+
+[profile.dev.package.blake2]
+opt-level = 3
+
+[profile.dev.package.zune-jpeg]
+opt-level = 3
+
+[profile.dev.package.png]
+opt-level = 3
+
+[profile.dev.package.fdeflate]
+opt-level = 3
+
+[profile.dev.package.image-webp]
+opt-level = 3
+
+[profile.dev.package.image]
+opt-level = 3
+
+[profile.dev.package.fast_image_resize]
+opt-level = 3
+
+[profile.release]
+debug = false
+strip = "symbols"
