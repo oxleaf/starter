@@ -35,12 +35,12 @@ Choose the branch that owns the change. A new field is a schema change. Filling 
 | Link | `Option<Link>` |
 | Repeatable group with `#[derive(FieldGroup)]` | `List<MenuItem>` |
 | Blocks from a `#[derive(BlockSet)]` enum | `Blocks<PageBlock>` |
-| YouTube or Vimeo video, filled through the CLI or MCP | `Option<Embed>` |
+| YouTube or Vimeo video | `Option<Embed>` |
 
-`Timestamp` comes from `laravel::time` and `Date` from `laravel::time::civil`; the rest is in `oxleaf::prelude`. Options go in `#[field(...)]`: `required`, `min`, `max`, `multiline`, `default = Tone::Info`, and `full` on a relation whose page needs every field of its targets. The alternative text of an image belongs to the asset, per language, so it needs no field.
+`Timestamp` comes from `laravel::time` and `Date` from `laravel::time::civil`; the rest is in `oxleaf::prelude`. Options go in `#[field(...)]`: `required`, `min`, `max`, `multiline`, `default = Tone::Info`, and `full` on a relation whose page needs every field of its targets. A rich text field takes more than its default formatting with `allow(...)`, such as `allow(image, embed, code_block)`; `embed` is a video in the text. The alternative text of an image belongs to the asset, per language, so it needs no field.
 
 ## Change content
 
 1. Discover the permitted operation. Run `cargo run -- oxleaf:catalogue` and `cargo run -- <command> --help` for CLI input, or use `tools/list` and `schema_describe` over MCP.
 2. Read the target on the intended site. Use its current version for writes. If the version is stale, reread and reconcile the intervening edit before retrying.
-3. Dispatch the action with the authorized CLI actor (`--as <email>` or `OXLEAF_TOKEN`) or the scoped MCP token. For the stored form of blocks, rich text and links, follow `src/seed.rs`. A new block needs no `_uid`; Oxleaf adds it. Upload an image with `oxleaf:asset:create`. Save as a draft unless publication was requested. Read the result back on the same site and verify the requested fields and publication state.
+3. Dispatch the action with the authorized CLI actor (`--as <email>` or `OXLEAF_TOKEN`) or the scoped MCP token. For the stored form of blocks, rich text and links, follow `src/seed.rs`. A new block needs no `_uid`; Oxleaf adds it. Upload an image with `oxleaf:asset:create --file`, or over MCP: call `upload_url`, send the bytes with one `PUT` to its `url` with `Content-Type` set to its `media_type`, then call `asset_create`. Save as a draft unless publication was requested. Read the result back on the same site and verify the requested fields and publication state.
