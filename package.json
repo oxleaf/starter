@@ -13,8 +13,8 @@
   },
   "dependencies": {
     "@inertiajs/vue3": "3.11.0",
-    "@oxleaf/core": "0.1.0-beta.1",
-    "@oxleaf/vue": "0.1.0-beta.1",
+    "@oxleaf/core": "0.1.0-beta.2",
+    "@oxleaf/vue": "0.1.0-beta.2",
     "@tailwindcss/vite": "4.3.5",
     "@vitejs/plugin-vue": "6.1.1",
     "tailwindcss": "4.3.5",
