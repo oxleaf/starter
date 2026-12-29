@@ -5,6 +5,7 @@ use super::Category;
 
 /// A news article, listed under the News page and on its category's page.
 #[derive(ContentType)]
+#[content_type(icon = "file-text")]
 #[tabs(content(en = "Content", nl = "Inhoud"), seo(en = "SEO"))]
 #[label(en = "Article", nl = "Artikel")]
 #[label_plural(en = "Articles", nl = "Artikelen")]

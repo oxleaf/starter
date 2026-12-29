@@ -23,7 +23,7 @@
           "en": "Articles",
           "nl": "Artikelen"
         },
-        "icon": null,
+        "icon": "file-text",
         "routable": true,
         "children": [],
         "title": "title",
@@ -239,7 +239,7 @@
           "en": "Categories",
           "nl": "Categorieën"
         },
-        "icon": null,
+        "icon": "tags",
         "routable": true,
         "children": [],
         "title": "title",
@@ -1320,7 +1320,8 @@
                 "sort": null,
                 "columns": [],
                 "exclude": [],
-                "leaf": "/_data/main-menu"
+                "leaf": "/_data/main-menu",
+                "icon": "list-tree"
               },
               {
                 "handle": "settings",
@@ -1334,7 +1335,8 @@
                 "sort": null,
                 "columns": [],
                 "exclude": [],
-                "leaf": "/_data/settings"
+                "leaf": "/_data/settings",
+                "icon": "sliders-horizontal"
               }
             ]
           }

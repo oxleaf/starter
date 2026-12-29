@@ -2,6 +2,7 @@ use oxleaf::prelude::*;
 
 /// A news category; its page lists the articles that name it.
 #[derive(ContentType)]
+#[content_type(icon = "tags")]
 #[label(en = "Category", nl = "Categorie")]
 #[label_plural(en = "Categories", nl = "Categorieën")]
 pub struct Category {

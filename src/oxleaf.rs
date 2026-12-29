@@ -67,8 +67,10 @@ pub fn configure(ox: &mut Oxleaf) {
                     .content_type::<Category>()
                     .sort_by("title"),
                 Panel::single(Label::new("Main menu").with("nl", "Hoofdmenu"))
+                    .icon("list-tree")
                     .leaf("/_data/main-menu"),
                 Panel::single(Label::new("Settings").with("nl", "Instellingen"))
+                    .icon("sliders-horizontal")
                     .leaf("/_data/settings"),
             ],
         );
